@@ -30,7 +30,9 @@ export default function RecordingScript() {
               <h2>{title}</h2>
               {lines.join("\n").trim().split(/\n\s*\n/).map((paragraph, index) => (
                 <p key={index} className={paragraph.startsWith("[") ? "cue" : undefined}>
-                  {paragraph.startsWith("[") ? paragraph.slice(1, -1) : paragraph}
+                  {paragraph.startsWith("[") ? paragraph.slice(1, -1) : paragraph.split(/(\*\*[^*]+\*\*)/).map((part, index) => (
+                    index % 2 ? <strong key={index}>{part.slice(2, -2)}</strong> : part
+                  ))}
                 </p>
               ))}
             </section>
