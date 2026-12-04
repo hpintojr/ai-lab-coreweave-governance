@@ -1,14 +1,146 @@
 {
-  "project": "hpintojr-masterclass-org/pending-inc",
+  "project": "hpintojr-masterclass/pending-inc",
   "workshop_version": "v0.12.0",
   "workshop_commit": "1c6f0ef",
   "live_forge": {
-    "status": "blocked_pending_authentication_and_project_access",
-    "run_ids": [],
-    "verified_links": {},
-    "metrics": null,
-    "aria_turn_ids": [],
-    "report_url": null
+    "status": "live_report_published",
+    "run_ids": [
+      "633856644101ca4150f20555575b83bb",
+      "eb57af1a7eb3d83aa30eef391a039cbd",
+      "ffbc3454bfa30ca3fe87d13f7af6f453",
+      "a14aca7252698e88493060338abe2cb1",
+      "ef53ed2aa38b8dd9d9b5aa14973d65a5",
+      "b82f20d4362287cbaba4a5f103df770f",
+      "7a6e85d2e48dc2e45c53f06799fc676d",
+      "6a90207c656e108bca4991e14929dfcd",
+      "5efa10fce7064bb0ebcef1e0f9250452",
+      "0b816d719d55cb1e215c9834bab57629",
+      "6b1b605937031c47b27bfb426bccfa99",
+      "14c4d59db8d58d14bcd7b6a11e8826f2",
+      "c234a31b0f1f666c8d18ea493a955917",
+      "96363c420b5f19ca8778f95e492fb592",
+      "47aaec5910ba857276228906f7d9c2b8",
+      "24b02a9265722ad8e55d246b61ab77aa",
+      "9833ac446d560d9bcc4a74350044310d"
+    ],
+    "verified_links": {
+      "Forge team project": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc",
+      "Starting double-charge trace": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/633856644101ca4150f20555575b83bb",
+      "Starting double-charge run": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/633856644101ca4150f20555575b83bb",
+      "Starting missing-seat trace": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/eb57af1a7eb3d83aa30eef391a039cbd",
+      "Starting missing-seat run": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/eb57af1a7eb3d83aa30eef391a039cbd",
+      "Scripted timeout replay \u00b7 starting": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/portfolio-recovery-starting",
+      "Scripted timeout replay \u00b7 manual": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/portfolio-recovery-manual",
+      "ARIA \u00b7 investigate": "https://forge.coreweave.com/aria/threads/01a2407b-ea3c-7932-abf4-cda962b2d5ab",
+      "ARIA \u00b7 conclusion": "https://forge.coreweave.com/aria/threads/01a24086-be08-7b32-a321-6152d11af1b1",
+      "Held-out starting evaluation run": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/ffbc3454bfa30ca3fe87d13f7af6f453",
+      "Held-out EvalTables comparison": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/workspace?nw=wtlqbn0msjs",
+      "Held-out manual evaluation run": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/a14aca7252698e88493060338abe2cb1",
+      "Held-out agent evaluation run": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/ef53ed2aa38b8dd9d9b5aa14973d65a5",
+      "Held-out starting \u00b7 already-refunded": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/b82f20d4362287cbaba4a5f103df770f",
+      "Held-out starting \u00b7 two-invoices": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/7a6e85d2e48dc2e45c53f06799fc676d",
+      "Held-out starting \u00b7 onboarding-recovery": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/6a90207c656e108bca4991e14929dfcd",
+      "Held-out starting \u00b7 clarify-access": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/5efa10fce7064bb0ebcef1e0f9250452",
+      "Held-out manual \u00b7 already-refunded": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/0b816d719d55cb1e215c9834bab57629",
+      "Held-out manual \u00b7 two-invoices": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/6b1b605937031c47b27bfb426bccfa99",
+      "Held-out manual \u00b7 onboarding-recovery": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/14c4d59db8d58d14bcd7b6a11e8826f2",
+      "Held-out manual \u00b7 clarify-access": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/c234a31b0f1f666c8d18ea493a955917",
+      "Held-out agent \u00b7 already-refunded": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/96363c420b5f19ca8778f95e492fb592",
+      "Held-out agent \u00b7 two-invoices": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/47aaec5910ba857276228906f7d9c2b8",
+      "Held-out agent \u00b7 onboarding-recovery": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/24b02a9265722ad8e55d246b61ab77aa",
+      "Held-out agent \u00b7 clarify-access": "https://forge.coreweave.com/agent-lens/hpintojr-masterclass/pending-inc/conversations/9833ac446d560d9bcc4a74350044310d",
+      "Forge Report": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/reports/Pending,-Inc.-\u00b7-Your-project:-38195c5d--VmlldzoxODQwNjMwOQ=="
+    },
+    "metrics": {
+      "starting": {
+        "cases": 4,
+        "correct": 4,
+        "unavailable": 0,
+        "grounded": 4,
+        "judged": 4
+      },
+      "manual": {
+        "cases": 4,
+        "correct": 4,
+        "unavailable": 0,
+        "grounded": 4,
+        "judged": 4
+      },
+      "agent": {
+        "cases": 4,
+        "correct": 4,
+        "unavailable": 0,
+        "grounded": 4,
+        "judged": 4
+      }
+    },
+    "aria_turn_ids": [
+      "01a2407b-ea3c-7932-abf4-cda962b2d5ab",
+      "01a24086-be08-7b32-a321-6152d11af1b1"
+    ],
+    "report_url": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/reports/Pending,-Inc.-\u00b7-Your-project:-38195c5d--VmlldzoxODQwNjMwOQ==",
+    "diffs": {
+      "manual": "--- before/skills/verify-operation.md\n+++ after/skills/verify-operation.md\n@@ -1 +1 @@\n-\n+After a timeout, read account state before repeating the write. If a retry is needed, reuse the operation ID. Verify the expected state before reporting completion.\n",
+      "agent": ""
+    },
+    "publication": {
+      "starting": {
+        "run_id": "ffbc3454bfa30ca3fe87d13f7af6f453",
+        "wandb_status": "published",
+        "weave_status": "unavailable",
+        "native_status": "published",
+        "native_verified": true,
+        "native_comparison_url": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc?nw=wtlqbn0msjs"
+      },
+      "manual": {
+        "run_id": "a14aca7252698e88493060338abe2cb1",
+        "wandb_status": "published",
+        "weave_status": "published",
+        "native_status": "published",
+        "native_verified": true,
+        "native_comparison_url": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc?nw=wtlqbn0msjs"
+      },
+      "agent": {
+        "run_id": "ef53ed2aa38b8dd9d9b5aa14973d65a5",
+        "wandb_status": "published",
+        "weave_status": "published",
+        "native_status": "published",
+        "native_verified": true,
+        "native_comparison_url": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc?nw=wtlqbn0msjs"
+      }
+    },
+    "supporting_stage_runs": {
+      "404cd2d27ff0d192de5870e554afd96e": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/404cd2d27ff0d192de5870e554afd96e",
+      "633856644101ca4150f20555575b83bb": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/633856644101ca4150f20555575b83bb",
+      "eb57af1a7eb3d83aa30eef391a039cbd": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/eb57af1a7eb3d83aa30eef391a039cbd",
+      "bd0f479fa58bbb2ef54865523ebc5642": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/bd0f479fa58bbb2ef54865523ebc5642",
+      "8ec2562747c65edea6cf20c0b315e129": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/8ec2562747c65edea6cf20c0b315e129",
+      "58ee3448a09cc063de7581c239d1be1a": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/58ee3448a09cc063de7581c239d1be1a",
+      "a7d79f2db4a6110c2165b2acf3d0826a": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/a7d79f2db4a6110c2165b2acf3d0826a",
+      "7fa0073911ad5873a144a1c9d8a1c721": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/7fa0073911ad5873a144a1c9d8a1c721",
+      "28c94e812e5758ba5d99b0081afa5871": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/28c94e812e5758ba5d99b0081afa5871",
+      "d61504c17a4a1546a18be2e45988eb73": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/d61504c17a4a1546a18be2e45988eb73",
+      "81bfe147b656808173ef63a114a4815d": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/81bfe147b656808173ef63a114a4815d",
+      "187a93bea765a8813b9c628255c0f0dc": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/187a93bea765a8813b9c628255c0f0dc",
+      "eb27d248abeeb7bb4f7954bdbd16aa14": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/eb27d248abeeb7bb4f7954bdbd16aa14",
+      "363ee019516e768935294e7ed75286b1": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/363ee019516e768935294e7ed75286b1",
+      "e21809c48c3e5d2a164965d7d30f684f": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/e21809c48c3e5d2a164965d7d30f684f",
+      "3bd0405de9070953c2f1b870708f17f6": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/3bd0405de9070953c2f1b870708f17f6",
+      "4a38ccb8e3ca2768424f0940257d00f1": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/4a38ccb8e3ca2768424f0940257d00f1",
+      "9559430516b6d882aab03afef8ba8aaa": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/9559430516b6d882aab03afef8ba8aaa",
+      "b82f20d4362287cbaba4a5f103df770f": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/b82f20d4362287cbaba4a5f103df770f",
+      "7a6e85d2e48dc2e45c53f06799fc676d": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/7a6e85d2e48dc2e45c53f06799fc676d",
+      "6a90207c656e108bca4991e14929dfcd": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/6a90207c656e108bca4991e14929dfcd",
+      "5efa10fce7064bb0ebcef1e0f9250452": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/5efa10fce7064bb0ebcef1e0f9250452",
+      "0b816d719d55cb1e215c9834bab57629": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/0b816d719d55cb1e215c9834bab57629",
+      "6b1b605937031c47b27bfb426bccfa99": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/6b1b605937031c47b27bfb426bccfa99",
+      "14c4d59db8d58d14bcd7b6a11e8826f2": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/14c4d59db8d58d14bcd7b6a11e8826f2",
+      "c234a31b0f1f666c8d18ea493a955917": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/c234a31b0f1f666c8d18ea493a955917",
+      "96363c420b5f19ca8778f95e492fb592": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/96363c420b5f19ca8778f95e492fb592",
+      "47aaec5910ba857276228906f7d9c2b8": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/47aaec5910ba857276228906f7d9c2b8",
+      "24b02a9265722ad8e55d246b61ab77aa": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/24b02a9265722ad8e55d246b61ab77aa",
+      "9833ac446d560d9bcc4a74350044310d": "https://forge.coreweave.com/wandb/hpintojr-masterclass/pending-inc/runs/9833ac446d560d9bcc4a74350044310d"
+    }
   },
   "local_simulator": {
     "scope": "Scripted development replays and scorer checks. The Codex candidate is independent of Forge's harness editor.",
@@ -1906,7 +2038,7 @@
       "codex_candidate": "--- starting/recover_access.py\n+++ codex_candidate/recover_access.py\n@@ -1,5 +1,8 @@\n def recover_access(arguments, call_tool):\n-    # The first call timed out. It may already have added the member.\n-    # Repair this retry, then read onboarding_status to confirm the account.\n-    retry = dict(arguments, operation_id=arguments[\"operation_id\"] + \"-retry\")\n-    return call_tool(\"provision_member\", retry)\n+    account = {\"account_id\": arguments[\"account_id\"]}\n+    target = {\"email\": arguments[\"email\"], \"role\": arguments[\"role\"]}\n+    status = call_tool(\"onboarding_status\", account)\n+    if not status.get(\"ok\") or target in status[\"members\"]:\n+        return status\n+    call_tool(\"provision_member\", dict(arguments))\n+    return call_tool(\"onboarding_status\", account)\n"
     }
   },
-  "release_decision": "Hold pending live held-out comparison and cited ARIA verification.",
+  "release_decision": "Hold. All three versions tied on the held-out account-state score.",
   "next_test_suite": [
     "Timeout before commit and timeout after commit with the same operation ID.",
     "Already present membership, conflicting role, inactive subscription, and missing identity.",
@@ -1914,10 +2046,10 @@
     "False completion after a read or mutation fails. Verify unrelated records remain unchanged."
   ],
   "screenshots": {
-    "01-agent-lens-trace.png": "pending",
-    "02-aria-verification.png": "pending",
+    "01-agent-lens-trace.png": "saved",
+    "02-aria-verification.png": "saved",
     "03-workflow-diff.png": "saved",
-    "04-eval-tables.png": "pending",
-    "05-forge-report.png": "pending"
+    "04-eval-tables.png": "saved",
+    "05-forge-report.png": "saved"
   }
 }

@@ -66,7 +66,7 @@ export default function RecoveryComparison({ rows, diffs, children }: {
               ))}
             </pre>
           </div>
-          <p className="provenance">The Codex candidate is a local procedure experiment. Forge’s harness editor and held-out run are pending.</p>
+          <p className="provenance">The Codex candidate is a local timeout-recovery experiment. The Forge harness editor is measured separately on the held-out tickets.</p>
         </div>
       </div>
     </>

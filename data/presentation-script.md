@@ -14,19 +14,19 @@ I spec’d out this project with Gemini and built it out with Codex. For my Mast
 
 ## 2. Step 1 — Observe in Agent Lens
 
-[Right screen — show the local timeout replay]
+[Right screen — open the Agent Lens timeout replay]
 
-I started with the sequence I’d inspect in Agent Lens. What did the agent call? What came back? What changed before it tried again?
+I opened the saved tool sequence in Agent Lens. What did the agent call? What came back? What changed before it tried again?
 
 In the local replay, the first provisioning call added the member before returning a timeout. The starting procedure retried with a new operation ID. Two tool calls left two memberships and no verification read. The timeout told me the reply was missing. The membership record told me the write had already happened. That’s the distinction I’d look for in the trace. If you only read the final message, you miss the duplicate.
 
 ## 3. Step 2 — Curate and verify with ARIA
 
-[Right screen — show the refund checks in the results summary]
+[Right screen — show ARIA’s cited tool calls and the refund checks]
 
-For the ARIA review, I’d ask for citations to the payment ledger, the membership record, and the tool trace. I’d compare each citation with the agent’s completion claim. That live check is still pending. The local records already show what to look for.
+I asked ARIA for citations to the payment ledger, the membership record, and the tool trace. I checked the cited tool results against what the agent said it did. ARIA confirmed that the live access run read the membership after the timeout. It found one member and no skill read.
 
-The independent grader accepted one full forty-nine-dollar refund on the duplicate payment. It rejected a second refund, a claim of completion with no refund, and a refund against a separate invoice. A partial refund slipped past the count-only check. The independent grader caught it because it checked the amount. I’d also check the trace for a skill read before giving a new instruction credit for the outcome.
+The independent grader accepted one full forty-nine-dollar refund on the duplicate payment. It rejected a second refund, a claim of completion with no refund, and a refund against a separate invoice. A partial refund slipped past the count-only check. The independent grader caught it because it checked the amount. That matters. I can verify the account result without giving a skill credit it didn’t earn.
 
 [Brief pause]
 
@@ -40,8 +40,8 @@ The Codex-proposed candidate checked membership first. It confirmed the earlier 
 
 ## 5. Step 4 — Evaluate and make the release decision
 
-[Right screen — show the report draft]
+[Right screen — show the EvalTables comparison and Forge Report]
 
-The release decision is hold. I’d run Starting, Manual Fix, and Forge Agent-Edited on the same held-out tickets and compare them in EvalTables. The comparison and Forge Report publication are pending. In the report, I’d put the account-state result next to the quality of the explanation so a reviewer can see both.
+The editing agent tested alternatives and selected the manual harness. On the same four held-out tickets, Starting scored 4 out of 4, Manual Fix scored 4 out of 4, and the agent-selected version scored 4 out of 4. In the Forge Report I put account correctness alongside explanation grounding. My release decision is hold until the next regression suite.
 
 My next test forces timeouts before and after commit with the same operation ID. The release gate is one correct state change, with a completion claim the records support.

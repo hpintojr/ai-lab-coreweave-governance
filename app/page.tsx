@@ -14,9 +14,11 @@ const chapters = [
 ];
 
 const simulator = results.local_simulator;
+type LiveMetric = { cases: number; correct: number; unavailable: number; grounded: number; judged: number };
 const live = results.live_forge as {
   status: string; run_ids: string[]; aria_turn_ids: string[];
-  verified_links: Record<string, string>; report_url: string | null; metrics: Record<string, unknown> | null;
+  verified_links: Record<string, string>; report_url: string | null; metrics: Record<string, LiveMetric> | null;
+  diffs?: { manual: string; agent: string };
 };
 const variants = [
   { label: "Starting", run: simulator.timeout_recovery.starting },
@@ -34,9 +36,17 @@ const refundCases = [
 ] as const;
 
 const shots = results.screenshots;
+const captureSize: Record<keyof typeof shots, [number, number]> = {
+  "01-agent-lens-trace.png": [1258, 1253],
+  "02-aria-verification.png": [1280, 720],
+  "03-workflow-diff.png": [1440, 1000],
+  "04-eval-tables.png": [1258, 1253],
+  "05-forge-report.png": [1258, 1253],
+};
 
 function Capture({ file, label }: { file: keyof typeof shots; label: string }) {
   const saved = shots[file] === "saved";
+  const [width, height] = captureSize[file];
   return (
     <figure className="capture">
       <figcaption className="flex flex-wrap items-center justify-between gap-2">
@@ -45,7 +55,7 @@ function Capture({ file, label }: { file: keyof typeof shots; label: string }) {
       </figcaption>
       {saved && (
         <a href={"/images/" + file} target="_blank" rel="noreferrer" aria-label={"Open full-size " + label}>
-          <Image src={"/images/" + file} alt={label + ", saved workshop evidence"} width={1440} height={1000} />
+          <Image src={"/images/" + file} alt={label + ", saved workshop evidence"} width={width} height={height} />
         </a>
       )}
     </figure>
@@ -137,7 +147,7 @@ export default function Home() {
             </div>
             <div className="space-y-4">
               <Capture file="01-agent-lens-trace.png" label="Agent Lens trace" />
-              <article className="card"><h3>Skill and state</h3><p>The local handoff example records a scripted skill read. A live trace is needed to see whether the agent loaded the skill and carried its text into the next request.</p></article>
+              <article className="card"><h3>Skill and state</h3><p>{live.aria_turn_ids.length ? "The live development traces showed a state read after the timeout, with no recorded skill read. The on-screen timeout replay is the scripted failure case." : "The local handoff example records a scripted skill read. The live trace can establish whether the agent loaded the skill."}</p></article>
             </div>
           </div>
         </div>
@@ -182,6 +192,13 @@ export default function Home() {
           >
             <Capture file="03-workflow-diff.png" label="Local workflow diff" />
           </RecoveryComparison>
+          {live.diffs && (
+            <div className="card evidence-grid">
+              <h3>Live harness edits</h3>
+              <details><summary>Starting to Manual Fix</summary><pre>{live.diffs.manual || "The editor kept the starting harness."}</pre></details>
+              <details><summary>Manual Fix to Agent-Edited</summary><pre>{live.diffs.agent || "The editor kept the manual harness."}</pre></details>
+            </div>
+          )}
         </div>
         <div>
           <p className="eyebrow">EVALTABLES / FORGE REPORT</p>
@@ -190,21 +207,35 @@ export default function Home() {
           <div className="grid gap-4 lg:grid-cols-2">
             <article className="card">
               <h3>Compare on the same held-out tickets</h3>
-              <p>Compare Starting, Manual Fix, and Forge Agent-Edited using independent account-state scores and explanation grounding. Keep missing results visible.</p>
+              <p>Starting, Manual Fix, and Forge Agent-Edited use the same held-out tickets. Account-state scores and explanation grounding are tracked separately.</p>
+              {live.metrics && (
+                <div className="table-wrap">
+                  <table>
+                    <caption>Live Forge held-out results</caption>
+                    <thead><tr><th scope="col">Version</th><th scope="col">Correct</th><th scope="col">Grounded</th></tr></thead>
+                    <tbody>{Object.entries(live.metrics).map(([label, row]) => (
+                      <tr key={label}>
+                        <th scope="row">{label === "starting" ? "Starting" : label === "manual" ? "Manual Fix" : "Agent-Edited"}</th>
+                        <td>{row.correct}/{row.cases}{row.unavailable ? ` (${row.unavailable} unavailable)` : ""}</td>
+                        <td>{row.judged ? `${row.grounded}/${row.judged}` : "Unavailable"}</td>
+                      </tr>
+                    ))}</tbody>
+                  </table>
+                </div>
+              )}
               <dl className="receipts">
                 <dt>Project</dt><dd><code>{results.project}</code></dd>
-                <dt>Forge run IDs</dt><dd>{live.run_ids.join(", ") || "Pending"}</dd>
+                <dt>Forge run IDs</dt><dd>{live.run_ids.length ? <details><summary>{live.run_ids.length} saved runs</summary>{live.run_ids.map((id) => <code className="block" key={id}>{id}</code>)}</details> : "Pending"}</dd>
                 <dt>ARIA turn IDs</dt><dd>{live.aria_turn_ids.join(", ") || "Pending"}</dd>
-                <dt>Verified Forge links</dt><dd>{Object.keys(live.verified_links).length ? Object.entries(live.verified_links).map(([label, url]) => <a className="block" key={label} href={url}>{label}</a>) : "Pending"}</dd>
+                <dt>Verified Forge links</dt><dd>{Object.keys(live.verified_links).length ? <details><summary>Open evidence links</summary>{Object.entries(live.verified_links).map(([label, url]) => <a className="block" key={label} href={url}>{label}</a>)}</details> : "Pending"}</dd>
                 <dt>Forge Report</dt><dd>{live.report_url ? <a href={live.report_url}>Open published Forge Report</a> : <a href="/report-draft.md">Open local report draft</a>}</dd>
               </dl>
-              {live.metrics && <pre>{JSON.stringify(live.metrics, null, 2)}</pre>}
             </article>
             <article className="card">
               <h3>Release gate and next tests</h3>
               <p>The test must show one correct state change and a completion claim the records support. Hosted notebooks and sandboxes were disabled for the lab account. Marimo ran locally with fictional records.</p>
               <ol className="next-tests">{results.next_test_suite.map((item) => <li key={item}>{item}</li>)}</ol>
-              <p className="provenance">Live publication waits on Forge authentication and project access.</p>
+              <p className="provenance">{live.report_url ? "Forge records are team-scoped and may require sign-in." : "The Forge Report is pending."}</p>
             </article>
             <Capture file="04-eval-tables.png" label="EvalTables comparison" />
             <Capture file="05-forge-report.png" label="Published Forge Report" />
