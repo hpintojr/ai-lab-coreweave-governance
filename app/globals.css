@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-:root { color-scheme: light; --bg: #f4f6f8; --panel: #fff; --line: #dae2eb; --text: #152336; --muted: #4c5d71; --accent: #17568b; --navy: #0b1525; --gold: #f5c400; --amber: #82510d; }
+:root { color-scheme: light; --bg: #f4f6f8; --panel: #fff; --line: #dae2eb; --text: #152336; --muted: #4c5d71; --accent: #17568b; --navy: #0b1525; --gold: #f5c400; --amber: #82510d; --hero-accent: #62d8f2; --cohort-gradient: linear-gradient(90deg, #2587ff, #49b7ff, #16e8de); }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe UI", Arial, sans-serif; }
 .shell { width: min(1100px, calc(100% - 48px)); margin-inline: auto; }
@@ -22,17 +22,23 @@ body { margin: 0; background: var(--bg); color: var(--text); font-family: "Segoe
 .cohort-logos img:last-child { width: clamp(121px, 18vw, 200px); }
 .cohort-logos span { color: var(--gold); font-size: 1.1rem; }
 .eyebrow { color: var(--accent); font-weight: 750; letter-spacing: .13em; font-size: .79rem; line-height: 1.5; }
-.hero .eyebrow { color: #ffdb63; }
-.hero :focus-visible { outline-color: #ffdb63; }
+.hero .eyebrow { color: var(--hero-accent); }
+.hero :focus-visible { outline-color: var(--hero-accent); }
 .eyebrow span { padding-inline: .3em; }
 h1, h2, h3, p { margin: 0; }
 .hero h1 { font-size: clamp(2.4rem, 5.2vw, 4.25rem); letter-spacing: -.052em; line-height: 1.07; font-weight: 800; margin-block: .28em .34em; }
-.hero h1 span { color: #ffdb63; }
+.hero h1 span { color: var(--hero-accent); }
+@supports (background-clip: text) {
+  .hero h1 span { background: var(--cohort-gradient); background-clip: text; color: transparent; }
+}
+@media (forced-colors: active) {
+  .hero h1 span { background: none; color: CanvasText; }
+}
 .hero-copy { max-width: 42ch; font-size: clamp(1.02rem, 1.5vw, 1.15rem); line-height: 1.58; color: #e1e8f1; }
 .byline { color: #c2cbd9; margin-block: 1rem 1.35rem; font-size: .87rem; }
 .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 9px 17px; border: 1px solid transparent; border-radius: 999px; font-weight: 700; font-size: .9rem; cursor: pointer; }
-.primary { background: var(--gold); color: var(--navy); }
-.primary:hover { background: #ffda46; }
+.primary { background: var(--cohort-gradient); color: var(--navy); }
+.primary:hover { background: linear-gradient(90deg, #49a2ff, #64c7ff, #44eee6); }
 .secondary { border-color: var(--line); color: var(--text); background: #fff; }
 .secondary:hover { border-color: var(--accent); }
 button:disabled { opacity: .45; cursor: default; }
@@ -58,7 +64,7 @@ button:disabled { opacity: .45; cursor: default; }
 .chapter-number { display: inline-grid; flex: 0 0 27px; min-height: 26px; place-items: center; border-radius: 6px; background: #eff2f6; color: #4c5d71; font: 750 .74rem ui-monospace, monospace; }
 .tabs button:hover { color: var(--text); background: #f3f6f9; }
 .tabs button[aria-selected="true"] { background: var(--navy); color: #fff; }
-.tabs button[aria-selected="true"] .chapter-number { background: #26364b; color: #ffdb63; }
+.tabs button[aria-selected="true"] .chapter-number { background: #26364b; color: var(--hero-accent); }
 .chapter { margin-top: 23px; border: 1px solid var(--line); border-radius: 20px; background: #fff; padding: clamp(20px, 3.5vw, 39px); box-shadow: 0 7px 24px #13203008; }
 .chapter h2 { font-size: clamp(2rem, 4vw, 3.6rem); line-height: 1.08; font-weight: 720; margin-block: 6px 14px; letter-spacing: -.059em; }
 .lead { color: var(--muted); font-size: clamp(1.04rem, 1.5vw, 1.23rem); max-width: 75ch; margin-bottom: 24px; }
@@ -104,7 +110,7 @@ pre { overflow: auto; padding: 10px; background: #f0f3f7; border: 1px solid var(
 .script-section .cue { font: .85rem/1.5 ui-monospace, monospace; border-left: 2px solid #c69409; background: #fff5da; color: var(--text); padding: 9px 12px; }
 .hide-cues .cue { display: none; }
 .tabs button { position: relative; }
-.tabs button::after { content: ""; position: absolute; inset: auto 12px 3px; height: 2px; border-radius: 2px; background: var(--gold); transform: scaleX(0); opacity: 0; transform-origin: left; }
+.tabs button::after { content: ""; position: absolute; inset: auto 12px 3px; height: 2px; border-radius: 2px; background: var(--cohort-gradient); transform: scaleX(0); opacity: 0; transform-origin: left; }
 .tabs button[aria-selected="true"]::after { transform: scaleX(1); opacity: .85; }
 .recovery-chart { margin-top: 16px; }
 .recovery-chart .mini-chart { max-width: 44rem; }
