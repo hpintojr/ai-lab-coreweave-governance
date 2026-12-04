@@ -8,7 +8,7 @@
 
 A confident reply does not mean the database is right. An agent can say, “I refunded the charge” or “I added you to the workspace.” The customer still needs that refund or that access to show up in the system.
 
-I spec’d out this project with Gemini and built it out with Codex. For my MasterClass Executive lab, I used Pending, Inc. to test two workflows you’d see in CRM and support systems like Mercury CRM. One handles a duplicate charge. The other grants workspace access. In both cases, the agent’s words matter because someone will act on them. So I wanted to see what the tools actually did.
+I spec’d out this project with Gemini and built it with Codex using GPT-6.2 Sol. For my MasterClass Executive lab, I used Pending, Inc. to test two workflows you’d see in CRM and support systems like Mercury CRM. One handles a duplicate charge. The other grants workspace access. In both cases, the agent’s words matter because someone will act on them. So I wanted to see what the tools actually did.
 
 [Brief pause]
 
@@ -45,3 +45,5 @@ The Codex-proposed candidate checked membership first. It confirmed the earlier 
 The editing agent tested alternatives and selected the manual harness. On the same four held-out tickets, Starting scored 4 out of 4, Manual Fix scored 4 out of 4, and the agent-selected version scored 4 out of 4. In the Forge Report I put account correctness alongside explanation grounding. My release decision is hold until the next regression suite.
 
 My next test forces timeouts before and after commit with the same operation ID. The release gate is one correct state change, with a completion claim the records support.
+
+I edited this video on my production server, Otto3, using Claude Opus 5.5. I also used Gemini to reconfirm the final results.
