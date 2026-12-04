@@ -87,7 +87,10 @@ export default function Home() {
           <p className="eyebrow">AI LAB 07 <span>·</span> COREWEAVE FORGE</p>
           <h1>Pending, Inc.<br /><span>Agent governance.</span></h1>
           <p className="hero-copy">A confident reply does not mean the database is right. Follow a refund and an access request from tool call to verified state.</p>
-          <p className="byline">Hamilton Pinto Jr. · Spec’d with Gemini · Built with Codex using GPT-6.2 Sol</p>
+          <p className="byline">
+            Hamilton Pinto Jr. · Spec’d with Gemini · Built with Codex using GPT-6.2 Sol<br />
+            Video edited on Otto3 with Claude Opus 5.5 · Results reconfirmed with Gemini
+          </p>
           <div className="flex flex-wrap gap-3">
             <a className="button primary" href="#deck">Explore the walkthrough</a>
             <Link className="button secondary" href="/script">Open teleprompter</Link>

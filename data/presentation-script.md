@@ -46,4 +46,4 @@ The editing agent tested alternatives and selected the manual harness. On the sa
 
 My next test forces timeouts before and after commit with the same operation ID. The release gate is one correct state change, with a completion claim the records support.
 
-I edited this video on my production server, Otto3, using Claude Opus 5.5. I also used Gemini to reconfirm the final results.
+To wrap up, I spec’d this project with Gemini and built it with Codex using GPT-6.2 Sol. I edited this video on my production server, Otto3, using Claude Opus 5.5. Then I used Gemini again to reconfirm the final results.
