@@ -40,7 +40,8 @@ export default function ChapterNav({ chapters, children }: {
           <button key={id} id={"tab-" + id} role="tab" type="button" aria-selected={index === active}
             aria-controls={id} tabIndex={index === active ? 0 : -1} onClick={() => select(index)}
             onKeyDown={(event) => navigate(event, index)}>
-            <span>{String(index + 1).padStart(2, "0")}</span>{label}
+            <span className="chapter-number">{String(index + 1).padStart(2, "0")}</span>
+            <span>{label}</span>
           </button>
         ))}
       </div>

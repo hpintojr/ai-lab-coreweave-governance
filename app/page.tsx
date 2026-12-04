@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ChapterNav from "./chapter-nav";
+import CohortLogos from "./cohort-logos";
 import RecoveryComparison from "./recovery-comparison";
 import results from "../data/results-summary.json";
 
@@ -72,7 +73,8 @@ export default function Home() {
     <main id="main">
       <section className="hero">
         <div className="hero-main">
-          <p className="eyebrow">MASTERCLASS EXECUTIVE <span>/</span> COREWEAVE FORGE</p>
+          <CohortLogos />
+          <p className="eyebrow">AI LAB 07 <span>·</span> COREWEAVE FORGE</p>
           <h1>Pending, Inc.<br /><span>Agent governance.</span></h1>
           <p className="hero-copy">A confident reply does not mean the database is right. Follow a refund and an access request from tool call to verified state.</p>
           <p className="byline">Hamilton Pinto Jr. · Spec’d with Gemini · Built with Codex</p>

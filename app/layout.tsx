@@ -15,7 +15,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <a className="skip-link" href="#main">Skip to content</a>
         <div className="shell">
           <header className="topbar flex flex-wrap items-center justify-between gap-4">
-            <Link className="brand" href="/">PENDING<span> / </span>INC.</Link>
+            <Link className="brand" href="/">Pending, Inc. <span>AI Lab 07 · Agent Governance</span></Link>
             <nav aria-label="Portfolio" className="flex flex-wrap items-center gap-x-6 gap-y-2">
               <Link href="/">Walkthrough</Link>
               <Link href="/script">Recording script</Link>
