@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ChapterNav from "./chapter-nav";
+import RecoveryComparison from "./recovery-comparison";
 import results from "../data/results-summary.json";
 
 const chapters = [
@@ -165,16 +166,20 @@ export default function Home() {
           <h2>Govern &amp; Harden</h2>
           <p className="lead">Keep the operation ID stable. Check current state before claiming the work is done.</p>
           <RecoveryTable />
-          <div className="grid gap-4 lg:grid-cols-2 evidence-grid">
+          <RecoveryComparison
+            rows={variants.map(({ label, run }) => ({
+              label,
+              memberships: run.membership_count,
+              duplicates: run.duplicates,
+              calls: run.events.length,
+            }))}
+            diffs={[
+              { label: "Manual Fix", text: simulator.workflow_diffs.manual_fix },
+              { label: "Codex Candidate", text: simulator.workflow_diffs.codex_candidate },
+            ]}
+          >
             <Capture file="03-workflow-diff.png" label="Local workflow diff" />
-            <div className="card">
-              <h3>Compare the edits</h3>
-              <p>The manual fix replays the same operation and then reads state. The Codex candidate reads first and skips the repeat write when it finds the expected membership.</p>
-              <details><summary>Read the manual fix diff</summary><pre>{simulator.workflow_diffs.manual_fix}</pre></details>
-              <details><summary>Read the Codex candidate diff</summary><pre>{simulator.workflow_diffs.codex_candidate}</pre></details>
-              <p className="provenance">The Codex candidate is a local procedure experiment. Forge’s harness editor and held-out run are pending.</p>
-            </div>
-          </div>
+          </RecoveryComparison>
         </div>
         <div>
           <p className="eyebrow">EVALTABLES / FORGE REPORT</p>

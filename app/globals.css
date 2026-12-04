@@ -85,6 +85,27 @@ pre { overflow: auto; padding: 10px; background: #071320; border: 1px solid var(
 .script-section p { margin-top: .75em; }
 .script-section .cue { font: .85rem/1.5 ui-monospace, monospace; border-left: 2px solid var(--mint); background: #172c3d; color: #e1f0f4; padding: 9px 12px; }
 .hide-cues .cue { display: none; }
+.tabs button { position: relative; }
+.tabs button::after { content: ""; position: absolute; inset: auto 12px 4px; height: 2px; border-radius: 2px; background: var(--mint); transform: scaleX(0); opacity: 0; transform-origin: left; }
+.tabs button[aria-selected="true"]::after { transform: scaleX(1); opacity: .85; }
+.recovery-chart { margin-top: 16px; }
+.recovery-chart .mini-chart { max-width: 44rem; }
+.toggle-group button { border: 1px solid var(--line); border-radius: 7px; background: #0a1625; color: var(--muted); min-height: 38px; padding: 6px 11px; font-size: .9rem; font-weight: 650; cursor: pointer; }
+.toggle-group button:hover, .toggle-group button[aria-pressed="true"] { border-color: #4b897b; color: var(--mint); background: #122c35; }
+.diff-controls { margin-block: 13px 10px; }
+.diff-copy { min-height: 12.75rem; }
+.diff-add { color: #a6eed0; }
+.diff-remove { color: #ffc0bb; }
+@media (prefers-reduced-motion: no-preference) {
+  .tabs button, .toggle-group button { transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out; }
+  .tabs button::after { transition: transform 180ms ease-out, opacity 160ms ease-out; }
+  .chapter:not([hidden]) > div, .diff-copy { animation: evidence-enter 175ms ease-out both; }
+  .recovery-chart .bar { transition: width 200ms ease-out; }
+}
+@keyframes evidence-enter {
+  from { opacity: .7; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 @media (max-width: 900px) {
   .shell { width: calc(100% - 38px); }
   .tabs { display: flex; overflow-x: auto; }
