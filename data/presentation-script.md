@@ -8,8 +8,6 @@ Hi, I’m Hamilton Pinto. This is MasterClass Executive AI Lab 07, AI Governance
 
 A confident reply does not mean the database is right. In this lab, a fictional company called Pending, Inc. put an AI agent in charge of customer refunds and workspace access. In real operations—like the CRM and support workflows I build at Mercury CRM—an agent can sound helpful while leaving the account state wrong.
 
-I spec'd this out with Gemini and built it with Codex so I could test how the agent actually behaves under real failure conditions.
-
 [Brief pause]
 
 ## 2. Step 1 — Observe in Agent Lens
