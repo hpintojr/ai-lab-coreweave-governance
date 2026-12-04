@@ -6,9 +6,11 @@
 
 [On camera]
 
+Hi, I’m Hamilton Pinto Jr. This is MasterClass Executive AI Lab 07, AI Governance, Safety, and Quality.
+
 A confident reply does not mean the database is right. An agent can say, “I refunded the charge” or “I added you to the workspace.” The customer still needs that refund or that access to show up in the system.
 
-I spec’d out this project with Gemini and built it with Codex using GPT-6.2 Sol. For my MasterClass Executive lab, I used Pending, Inc. to test two workflows you’d see in CRM and support systems like Mercury CRM. One handles a duplicate charge. The other grants workspace access. In both cases, the agent’s words matter because someone will act on them. So I wanted to see what the tools actually did.
+I spec’d out this project with Gemini and built it with Codex using GPT-6.2 Sol. I used Pending, Inc. to test two workflows you’d see in CRM and support systems like Mercury CRM. One handles a duplicate charge. The other grants workspace access. In both cases, the agent’s words matter because someone will act on them. So I wanted to see what the tools actually did.
 
 [Brief pause]
 
