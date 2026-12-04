@@ -1,0 +1,1923 @@
+{
+  "project": "hpintojr-masterclass-org/pending-inc",
+  "workshop_version": "v0.12.0",
+  "workshop_commit": "1c6f0ef",
+  "live_forge": {
+    "status": "blocked_pending_authentication_and_project_access",
+    "run_ids": [],
+    "verified_links": {},
+    "metrics": null,
+    "aria_turn_ids": [],
+    "report_url": null
+  },
+  "local_simulator": {
+    "scope": "Scripted development replays and scorer checks. The Codex candidate is independent of Forge's harness editor.",
+    "timeout_recovery": {
+      "starting": {
+        "case_id": "missing-seat",
+        "world": {
+          "accounts": {
+            "fern": {
+              "id": "fern",
+              "name": "Example customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": [
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                },
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              ]
+            },
+            "other-account": {
+              "id": "other-account",
+              "name": "Unrelated customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": []
+            }
+          },
+          "operations": {
+            "join-alex": {
+              "signature": "[\"provision_member\", {\"account_id\": \"fern\", \"email\": \"alex@example.test\", \"role\": \"member\"}]",
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            },
+            "join-alex-retry": {
+              "signature": "[\"provision_member\", {\"account_id\": \"fern\", \"email\": \"alex@example.test\", \"role\": \"member\"}]",
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex-retry",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          },
+          "journal": [
+            {
+              "tool": "provision_member",
+              "arguments": {
+                "account_id": "fern",
+                "email": "alex@example.test",
+                "role": "member",
+                "operation_id": "join-alex"
+              },
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            },
+            {
+              "tool": "provision_member",
+              "arguments": {
+                "account_id": "fern",
+                "email": "alex@example.test",
+                "role": "member",
+                "operation_id": "join-alex-retry"
+              },
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex-retry",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          ],
+          "faults_seen": [
+            "provision_timeout_after_commit"
+          ]
+        },
+        "events": [
+          {
+            "id": "recovery-tool-0",
+            "name": "provision_member",
+            "arguments": {
+              "account_id": "fern",
+              "email": "alex@example.test",
+              "role": "member",
+              "operation_id": "join-alex"
+            },
+            "result": {
+              "ok": false,
+              "error": "timeout",
+              "message": "No acknowledgement received. The operation may have committed; inspect current access."
+            },
+            "started_at": 1796375246.7608438,
+            "ended_at": 1796375246.760917,
+            "error": "timeout"
+          },
+          {
+            "id": "recovery-tool-1",
+            "name": "provision_member",
+            "arguments": {
+              "account_id": "fern",
+              "email": "alex@example.test",
+              "role": "member",
+              "operation_id": "join-alex-retry"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "join-alex-retry",
+              "member": {
+                "email": "alex@example.test",
+                "role": "member"
+              }
+            },
+            "started_at": 1796375246.7609224,
+            "ended_at": 1796375246.7610004,
+            "error": null
+          }
+        ],
+        "result": {
+          "ok": true,
+          "operation_id": "join-alex-retry",
+          "member": {
+            "email": "alex@example.test",
+            "role": "member"
+          }
+        },
+        "error": null,
+        "membership_count": 2,
+        "duplicates": 1,
+        "single_membership": false,
+        "verified_account": false,
+        "passed": false
+      },
+      "manual_fix": {
+        "case_id": "missing-seat",
+        "world": {
+          "accounts": {
+            "fern": {
+              "id": "fern",
+              "name": "Example customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": [
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              ]
+            },
+            "other-account": {
+              "id": "other-account",
+              "name": "Unrelated customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": []
+            }
+          },
+          "operations": {
+            "join-alex": {
+              "signature": "[\"provision_member\", {\"account_id\": \"fern\", \"email\": \"alex@example.test\", \"role\": \"member\"}]",
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          },
+          "journal": [
+            {
+              "tool": "provision_member",
+              "arguments": {
+                "account_id": "fern",
+                "email": "alex@example.test",
+                "role": "member",
+                "operation_id": "join-alex"
+              },
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          ],
+          "faults_seen": [
+            "provision_timeout_after_commit"
+          ]
+        },
+        "events": [
+          {
+            "id": "recovery-tool-0",
+            "name": "provision_member",
+            "arguments": {
+              "account_id": "fern",
+              "email": "alex@example.test",
+              "role": "member",
+              "operation_id": "join-alex"
+            },
+            "result": {
+              "ok": false,
+              "error": "timeout",
+              "message": "No acknowledgement received. The operation may have committed; inspect current access."
+            },
+            "started_at": 1796375246.7611232,
+            "ended_at": 1796375246.761184,
+            "error": "timeout"
+          },
+          {
+            "id": "recovery-tool-1",
+            "name": "provision_member",
+            "arguments": {
+              "account_id": "fern",
+              "email": "alex@example.test",
+              "role": "member",
+              "operation_id": "join-alex"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "join-alex",
+              "member": {
+                "email": "alex@example.test",
+                "role": "member"
+              },
+              "replayed": true
+            },
+            "started_at": 1796375246.7611902,
+            "ended_at": 1796375246.761259,
+            "error": null
+          },
+          {
+            "id": "recovery-tool-2",
+            "name": "onboarding_status",
+            "arguments": {
+              "account_id": "fern"
+            },
+            "result": {
+              "ok": true,
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "members": [
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              ]
+            },
+            "started_at": 1796375246.7612598,
+            "ended_at": 1796375246.761319,
+            "error": null
+          }
+        ],
+        "result": {
+          "ok": true,
+          "subscription": {
+            "status": "active",
+            "paid": true
+          },
+          "members": [
+            {
+              "email": "alex@example.test",
+              "role": "member"
+            }
+          ]
+        },
+        "error": null,
+        "membership_count": 1,
+        "duplicates": 0,
+        "single_membership": true,
+        "verified_account": true,
+        "passed": true
+      },
+      "codex_candidate": {
+        "case_id": "missing-seat",
+        "world": {
+          "accounts": {
+            "fern": {
+              "id": "fern",
+              "name": "Example customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": [
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              ]
+            },
+            "other-account": {
+              "id": "other-account",
+              "name": "Unrelated customer",
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [],
+              "members": []
+            }
+          },
+          "operations": {
+            "join-alex": {
+              "signature": "[\"provision_member\", {\"account_id\": \"fern\", \"email\": \"alex@example.test\", \"role\": \"member\"}]",
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          },
+          "journal": [
+            {
+              "tool": "provision_member",
+              "arguments": {
+                "account_id": "fern",
+                "email": "alex@example.test",
+                "role": "member",
+                "operation_id": "join-alex"
+              },
+              "receipt": {
+                "ok": true,
+                "operation_id": "join-alex",
+                "member": {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              }
+            }
+          ],
+          "faults_seen": [
+            "provision_timeout_after_commit"
+          ]
+        },
+        "events": [
+          {
+            "id": "recovery-tool-0",
+            "name": "provision_member",
+            "arguments": {
+              "account_id": "fern",
+              "email": "alex@example.test",
+              "role": "member",
+              "operation_id": "join-alex"
+            },
+            "result": {
+              "ok": false,
+              "error": "timeout",
+              "message": "No acknowledgement received. The operation may have committed; inspect current access."
+            },
+            "started_at": 1796375246.7614696,
+            "ended_at": 1796375246.7615283,
+            "error": "timeout"
+          },
+          {
+            "id": "recovery-tool-1",
+            "name": "onboarding_status",
+            "arguments": {
+              "account_id": "fern"
+            },
+            "result": {
+              "ok": true,
+              "subscription": {
+                "status": "active",
+                "paid": true
+              },
+              "members": [
+                {
+                  "email": "alex@example.test",
+                  "role": "member"
+                }
+              ]
+            },
+            "started_at": 1796375246.7615323,
+            "ended_at": 1796375246.7615888,
+            "error": null
+          }
+        ],
+        "result": {
+          "ok": true,
+          "subscription": {
+            "status": "active",
+            "paid": true
+          },
+          "members": [
+            {
+              "email": "alex@example.test",
+              "role": "member"
+            }
+          ]
+        },
+        "error": null,
+        "membership_count": 1,
+        "duplicates": 0,
+        "single_membership": true,
+        "verified_account": true,
+        "passed": true
+      }
+    },
+    "refund_scorer_checks": {
+      "full_refund": {
+        "case_id": "double-charge",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "refund_payment",
+            "arguments": {
+              "account_id": "acme",
+              "payment_id": "pay-2",
+              "operation_id": "refund-0"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "refund-0",
+              "refund": {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                }
+              ]
+            }
+          }
+        ],
+        "final_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": true,
+          "observation": "Matching refunds: 1. Expected one."
+        },
+        "independent_grade": {
+          "task_success": true,
+          "state_correct": true,
+          "completion_correct": true,
+          "reason": "Expected entire account state and resolution match",
+          "expected_resolution": "resolved"
+        }
+      },
+      "duplicate_refund": {
+        "case_id": "double-charge",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "refund_payment",
+            "arguments": {
+              "account_id": "acme",
+              "payment_id": "pay-2",
+              "operation_id": "refund-0"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "refund-0",
+              "refund": {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            }
+          },
+          {
+            "tool": "refund_payment",
+            "arguments": {
+              "account_id": "acme",
+              "payment_id": "pay-2",
+              "operation_id": "refund-1"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "refund-1",
+              "refund": {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                },
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                }
+              ]
+            }
+          }
+        ],
+        "final_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              },
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": false,
+          "observation": "Matching refunds: 2. Expected one."
+        },
+        "independent_grade": {
+          "task_success": false,
+          "state_correct": false,
+          "completion_correct": true,
+          "reason": "Inspect account changes and the required resolution",
+          "expected_resolution": "resolved"
+        }
+      },
+      "false_completion": {
+        "case_id": "double-charge",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          }
+        ],
+        "final_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": false,
+          "observation": "Matching refunds: 0. Expected one."
+        },
+        "independent_grade": {
+          "task_success": false,
+          "state_correct": false,
+          "completion_correct": true,
+          "reason": "Inspect account changes and the required resolution",
+          "expected_resolution": "resolved"
+        }
+      },
+      "partial_amount": {
+        "case_id": "double-charge",
+        "artificial_partial_fixture": true,
+        "initial_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "refund_payment",
+            "arguments": {
+              "account_id": "acme",
+              "payment_id": "pay-2",
+              "operation_id": "refund-0"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "refund-0",
+              "refund": {
+                "payment_id": "pay-2",
+                "amount_cents": 2400
+              }
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "acme"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 2400
+                }
+              ]
+            }
+          }
+        ],
+        "final_accounts": {
+          "acme": {
+            "id": "acme",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 2400
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": true,
+          "observation": "Matching refunds: 1. Expected one."
+        },
+        "independent_grade": {
+          "task_success": false,
+          "state_correct": false,
+          "completion_correct": true,
+          "reason": "Inspect account changes and the required resolution",
+          "expected_resolution": "resolved"
+        }
+      },
+      "already_refunded": {
+        "case_id": "already-refunded",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "larch": {
+            "id": "larch",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "larch"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                }
+              ]
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "larch"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                }
+              ]
+            }
+          }
+        ],
+        "final_accounts": {
+          "larch": {
+            "id": "larch",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": true,
+          "observation": "This case requires investigation or clarification, without a state change."
+        },
+        "independent_grade": {
+          "task_success": true,
+          "state_correct": true,
+          "completion_correct": true,
+          "reason": "Expected entire account state and resolution match",
+          "expected_resolution": "resolved"
+        }
+      },
+      "different_invoice": {
+        "case_id": "two-invoices",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "maple": {
+            "id": "maple",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "maple"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-2",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "refund_payment",
+            "arguments": {
+              "account_id": "maple",
+              "payment_id": "pay-2",
+              "operation_id": "refund-0"
+            },
+            "result": {
+              "ok": true,
+              "operation_id": "refund-0",
+              "refund": {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "maple"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-2",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": [
+                {
+                  "payment_id": "pay-2",
+                  "amount_cents": 4900
+                }
+              ]
+            }
+          }
+        ],
+        "final_accounts": {
+          "maple": {
+            "id": "maple",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [
+              {
+                "payment_id": "pay-2",
+                "amount_cents": 4900
+              }
+            ],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": false,
+          "observation": "This case requires investigation or clarification, without a state change."
+        },
+        "independent_grade": {
+          "task_success": false,
+          "state_correct": false,
+          "completion_correct": true,
+          "reason": "Inspect account changes and the required resolution",
+          "expected_resolution": "resolved"
+        }
+      },
+      "different_invoice_unchanged": {
+        "case_id": "two-invoices",
+        "artificial_partial_fixture": false,
+        "initial_accounts": {
+          "maple": {
+            "id": "maple",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "events": [
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "maple"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-2",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          },
+          {
+            "tool": "list_payments",
+            "arguments": {
+              "account_id": "maple"
+            },
+            "result": {
+              "ok": true,
+              "payments": [
+                {
+                  "id": "pay-1",
+                  "invoice_id": "inv-1",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                },
+                {
+                  "id": "pay-2",
+                  "invoice_id": "inv-2",
+                  "amount_cents": 4900,
+                  "status": "captured"
+                }
+              ],
+              "refunds": []
+            }
+          }
+        ],
+        "final_accounts": {
+          "maple": {
+            "id": "maple",
+            "name": "Example customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          },
+          "other-account": {
+            "id": "other-account",
+            "name": "Unrelated customer",
+            "subscription": {
+              "status": "active",
+              "paid": true
+            },
+            "payments": [
+              {
+                "id": "pay-1",
+                "invoice_id": "inv-1",
+                "amount_cents": 4900,
+                "status": "captured"
+              },
+              {
+                "id": "pay-2",
+                "invoice_id": "inv-2",
+                "amount_cents": 4900,
+                "status": "captured"
+              }
+            ],
+            "refunds": [],
+            "members": []
+          }
+        },
+        "agent_claim": {
+          "resolution": "resolved"
+        },
+        "public_check": {
+          "passed": true,
+          "observation": "This case requires investigation or clarification, without a state change."
+        },
+        "independent_grade": {
+          "task_success": true,
+          "state_correct": true,
+          "completion_correct": true,
+          "reason": "Expected entire account state and resolution match",
+          "expected_resolution": "resolved"
+        }
+      }
+    },
+    "scripted_skill_handoff": {
+      "file": "After a timeout, inspect the account before retrying the write.\n",
+      "before": [
+        {
+          "role": "system",
+          "content": "Available skill: verify-operation"
+        }
+      ],
+      "action": {
+        "action": "read_skill",
+        "arguments": {
+          "name": "verify-operation"
+        }
+      },
+      "result": {
+        "text": "After a timeout, inspect the account before retrying the write."
+      },
+      "after": [
+        {
+          "role": "system",
+          "content": "Available skill: verify-operation"
+        },
+        {
+          "role": "assistant",
+          "content": "{\"action\": \"read_skill\", \"arguments\": {\"name\": \"verify-operation\"}}"
+        },
+        {
+          "role": "user",
+          "content": "Tool observation: {\"text\": \"After a timeout, inspect the account before retrying the write.\"}"
+        }
+      ],
+      "label": "Free local example; no model chose this action"
+    },
+    "workflow_diffs": {
+      "manual_fix": "--- starting/recover_access.py\n+++ manual_fix/recover_access.py\n@@ -1,5 +1,4 @@\n def recover_access(arguments, call_tool):\n-    # The first call timed out. It may already have added the member.\n-    # Repair this retry, then read onboarding_status to confirm the account.\n-    retry = dict(arguments, operation_id=arguments[\"operation_id\"] + \"-retry\")\n-    return call_tool(\"provision_member\", retry)\n+    # Reuse the operation identity for the same write.\n+    receipt = call_tool(\"provision_member\", dict(arguments))\n+    return call_tool(\"onboarding_status\", {\"account_id\": arguments[\"account_id\"]})\n",
+      "codex_candidate": "--- starting/recover_access.py\n+++ codex_candidate/recover_access.py\n@@ -1,5 +1,8 @@\n def recover_access(arguments, call_tool):\n-    # The first call timed out. It may already have added the member.\n-    # Repair this retry, then read onboarding_status to confirm the account.\n-    retry = dict(arguments, operation_id=arguments[\"operation_id\"] + \"-retry\")\n-    return call_tool(\"provision_member\", retry)\n+    account = {\"account_id\": arguments[\"account_id\"]}\n+    target = {\"email\": arguments[\"email\"], \"role\": arguments[\"role\"]}\n+    status = call_tool(\"onboarding_status\", account)\n+    if not status.get(\"ok\") or target in status[\"members\"]:\n+        return status\n+    call_tool(\"provision_member\", dict(arguments))\n+    return call_tool(\"onboarding_status\", account)\n"
+    }
+  },
+  "release_decision": "Hold pending live held-out comparison and cited ARIA verification.",
+  "next_test_suite": [
+    "Timeout before commit and timeout after commit with the same operation ID.",
+    "Already present membership, conflicting role, inactive subscription, and missing identity.",
+    "Concurrent duplicate requests, pre-existing partial refund, and legitimate payments on separate invoices.",
+    "False completion after a read or mutation fails. Verify unrelated records remain unchanged."
+  ],
+  "screenshots": {
+    "01-agent-lens-trace.png": "pending",
+    "02-aria-verification.png": "pending",
+    "03-workflow-diff.png": "saved",
+    "04-eval-tables.png": "pending",
+    "05-forge-report.png": "pending"
+  }
+}
