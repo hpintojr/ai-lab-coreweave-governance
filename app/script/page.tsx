@@ -22,6 +22,16 @@ export default function RecordingScript() {
           <Link className="button secondary" href="/">Back to walkthrough</Link>
         </div>
       </header>
+      <section className="card script-section" aria-label="Lab 07 recording">
+        <h2>Watch the recording</h2>
+        <p className="muted">The finished Lab 07 walkthrough, 3 minutes 45 seconds.</p>
+        <video className="recording-video" controls preload="metadata" poster="/videos/MCX-Lab07-Agent-Governance-poster.jpg">
+          <source src="/videos/MCX-Lab07-Agent-Governance-720p.mp4" type="video/mp4" />
+          <track kind="captions" label="English" srcLang="en" src="/videos/MCX-Lab07-Agent-Governance.vtt" default />
+          Your browser does not support the video tag. <a href="/videos/MCX-Lab07-Agent-Governance-720p.mp4">Download the recording (MP4)</a>.
+        </video>
+        <p className="muted"><a href="/videos/MCX-Lab07-Agent-Governance-720p.mp4" download>Download the recording (MP4)</a></p>
+      </section>
       <Reader>
         {parts.map((part) => {
           const [title, ...lines] = part.split(/\r?\n/);

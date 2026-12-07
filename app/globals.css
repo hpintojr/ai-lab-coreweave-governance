@@ -148,3 +148,4 @@ pre { overflow: auto; padding: 10px; background: #f0f3f7; border: 1px solid var(
   .receipts { font-size: .87rem; }
   .bar-row { grid-template-columns: 7.5rem 1fr 1rem; gap: 6px; }
 }
+.recording-video { display: block; width: 100%; height: auto; margin-top: 14px; border-radius: 10px; background: #000; }
