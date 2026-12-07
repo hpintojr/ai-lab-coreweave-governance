@@ -1,0 +1,214 @@
+WEBVTT
+
+00:10.700 --> 00:13.280
+Hello, I'm Hamilton Pinto Jr.,
+
+00:13.280 --> 00:15.300
+and this is my MasterClass Executive AI
+
+00:15.300 --> 00:17.320
+Lab on AI Governance,
+
+00:17.320 --> 00:19.400
+Safety, and Quality.
+
+00:19.400 --> 00:21.080
+A confident reply does not mean the
+
+00:21.080 --> 00:22.620
+database is right.
+
+00:22.620 --> 00:23.620
+In this lab,
+
+00:23.620 --> 00:25.240
+a fictional company called Pending,
+
+00:25.240 --> 00:25.900
+Inc.
+
+00:25.900 --> 00:27.360
+put an AI agent in charge of
+
+00:27.360 --> 00:30.660
+customer refunds and workspace access.
+
+00:30.660 --> 00:33.360
+In real operations like CRM and support
+
+00:33.360 --> 00:35.300
+workflows, just like the ones I built
+
+00:35.300 --> 00:36.660
+with Mercury CRM,
+
+00:36.660 --> 00:38.760
+an agent can sound hopeful while leaving
+
+00:38.760 --> 00:40.460
+the account state wrong.
+
+01:06.740 --> 01:08.140
+In Agent Lens,
+
+01:08.140 --> 01:10.660
+I open the timeout replay for workspace
+
+01:10.660 --> 01:12.020
+access.
+
+01:12.020 --> 01:13.900
+The first call added the member,
+
+01:13.900 --> 01:15.580
+then timed out.
+
+01:15.580 --> 01:18.000
+The starting workflow retried with a new
+
+01:18.000 --> 01:20.400
+operation ID and added the same member
+
+01:20.400 --> 01:22.200
+a second time,
+
+01:22.200 --> 01:25.560
+even though the timeout hid that response.
+
+01:25.560 --> 01:27.640
+Checking the account records showed the duplicate
+
+01:27.640 --> 01:28.680
+right away.
+
+01:50.120 --> 01:52.760
+Next, I separated what the agent said
+
+01:52.760 --> 01:55.120
+from what the account actually showed,
+
+01:55.120 --> 01:57.680
+and I asked ARIA to check the
+
+01:57.680 --> 01:59.520
+runs against the cited records.
+
+02:00.220 --> 02:01.820
+In the live access run,
+
+02:01.820 --> 02:03.580
+the agent read the account after the
+
+02:03.580 --> 02:04.620
+timeout.
+
+02:04.620 --> 02:07.140
+It saw one member and skipped the
+
+02:07.140 --> 02:08.460
+retry while
+
+02:08.460 --> 02:11.660
+verifying the account state cleanly.
+
+02:11.660 --> 02:12.580
+On billing,
+
+02:13.540 --> 02:15.700
+the grader accepted the valid duplicate payment
+
+02:15.700 --> 02:19.140
+refund and blocked the bad refunds
+
+02:19.140 --> 02:21.440
+while catching a partial refund that passed
+
+02:21.440 --> 02:22.220
+a count check,
+
+02:22.220 --> 02:24.200
+but missed the exact amount.
+
+02:43.550 --> 02:45.760
+Then I tightened the workflow.
+
+02:45.760 --> 02:47.220
+In my manual fixed,
+
+02:47.220 --> 02:49.820
+I reused the original operation ID so
+
+02:49.820 --> 02:52.760
+retries stay idempotent and verified the
+
+02:52.760 --> 02:55.083
+account state cleanly.
+
+02:55.083 --> 02:57.320
+The Codex candidate checked memberships first
+
+02:57.320 --> 02:59.263
+and skipped the duplicate write.
+
+03:20.083 --> 03:22.280
+The EvalTables, Starting,
+
+03:22.280 --> 03:23.320
+Manual Fix,
+
+03:23.320 --> 03:25.540
+and Agent-Selected all passed the held-out
+
+03:25.540 --> 03:27.700
+tickets with grounded explanations.
+
+03:28.680 --> 03:31.660
+Because the candidates tied with Starting,
+
+03:31.660 --> 03:33.680
+I published a hold decision in the
+
+03:33.680 --> 03:36.840
+Forge Report rather than rushing a release.
+
+03:37.740 --> 03:40.400
+My next test forces the timeouts before
+
+03:40.400 --> 03:41.920
+and after commits,
+
+03:41.920 --> 03:44.220
+using the same operation ID,
+
+03:45.040 --> 03:47.160
+checking for one valid state change and
+
+03:47.160 --> 03:49.960
+completion claim backed by records.
+
+04:11.820 --> 04:14.620
+I spec'd the project out with Gemini,
+
+04:14.620 --> 04:18.100
+built it with Codex using GPT-6.2 Sol,
+
+04:18.100 --> 04:19.480
+and I edited this video using my
+
+04:19.480 --> 04:22.100
+production server with Claude Opus 5.5.
+
+04:22.100 --> 04:24.920
+Then I also used Gemini to reconfirm
+
+04:24.920 --> 04:26.300
+the final results,
+
+04:26.300 --> 04:28.980
+along with asking ARIA as well to
+
+04:28.980 --> 04:31.180
+check the runs against the cited records.
+
+04:31.900 --> 04:33.660
+Thank you, and this is my presentation.
