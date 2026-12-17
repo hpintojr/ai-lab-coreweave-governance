@@ -84,7 +84,7 @@ export default function Home() {
       <section className="hero">
         <div className="hero-main">
           <CohortLogos />
-          <p className="eyebrow">AI LAB 07 <span>·</span> COREWEAVE FORGE</p>
+          <p className="eyebrow">AI LAB 05 <span>·</span> COREWEAVE FORGE</p>
           <h1>Pending, Inc.<br /><span>Agent governance.</span></h1>
           <p className="hero-copy">A confident reply does not mean the database is right. Follow a refund and an access request from tool call to verified state.</p>
           <p className="byline">
