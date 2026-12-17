@@ -25,7 +25,7 @@ export default function RecordingScript() {
       <section className="card script-section" aria-label="Lab 05 recording">
         <h2>Watch the recording</h2>
         <p className="muted">The finished Lab 05 walkthrough, 3 minutes 45 seconds.</p>
-        <video className="recording-video" controls preload="metadata" poster="/videos/MCX-Lab05-Agent-Governance-poster.jpg">
+        <video className="recording-video" controls preload="metadata" poster="/videos/MCX-Lab05-Agent-Governance-poster.jpg?v=a76ae301c7">
           <source src="/videos/MCX-Lab05-Agent-Governance-720p.mp4" type="video/mp4" />
           <track kind="captions" label="English" srcLang="en" src="/videos/MCX-Lab05-Agent-Governance.vtt" default />
           Your browser does not support the video tag. <a href="/videos/MCX-Lab05-Agent-Governance-720p.mp4">Download the recording (MP4)</a>.
